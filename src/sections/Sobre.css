@@ -1,0 +1,178 @@
+:root {
+  --primary-blue: #0b4f6c;
+  --accent-blue: #1c8cbc;
+  --water-green: #20b2aa;
+  --gray-medium: #50575e;
+  --gray-light: #f8fafb;
+}
+
+/* CONTAINER PRINCIPAL */
+.authority {
+  padding: 60px 20px;
+  background-color: #fcfdfe;
+  overflow: hidden;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* GRID PRINCIPAL: 2 colunas no Desktop */
+.authority-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+/* LADO ESQUERDO: Cards de Status */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.stat-card {
+  background: white;
+  padding: 30px 20px;
+  border-radius: 25px;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(11, 79, 108, 0.05);
+  transition: all 0.3s ease;
+  z-index: 1;
+  border: 2px solid transparent;
+}
+
+/* EFEITO DE BORDA NO HOVER (LINHA) */
+.stat-card::before, .main-image::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px; 
+  background: linear-gradient(135deg, var(--accent-blue), var(--water-green));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.stat-card:hover::before, .main-image:hover::before {
+  opacity: 1;
+}
+
+/* TEXTOS DOS CARDS */
+.stat-number {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: var(--primary-blue);
+  display: block;
+}
+
+.stat-label {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--gray-medium);
+}
+
+/* LADO DIREITO: Card Tecnologia */
+.main-image {
+  background: white;
+  border-radius: 35px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 10px 30px rgba(11, 79, 108, 0.05);
+  position: relative;
+}
+
+.image-content h4 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--primary-blue);
+  line-height: 1.2;
+  margin-bottom: 15px;
+}
+
+.image-content p {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--gray-medium);
+  line-height: 1.6;
+}
+
+.image-stats {
+  display: flex;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.stat-item {
+  flex: 1;
+  background: var(--gray-light);
+  padding: 20px;
+  border-radius: 20px;
+  text-align: center;
+}
+
+/* =============================================
+   RESPONSIVIDADE (MEDIA QUERIES)
+   ============================================= */
+
+/* TABLETS (Telas até 992px) */
+@media (max-width: 992px) {
+  .authority-content {
+    grid-template-columns: 1fr; /* Muda para uma coluna só */
+  }
+
+  .main-image {
+    order: -1; /* Coloca o card de Tecnologia no topo no mobile */
+  }
+}
+
+/* CELULARES (Telas até 768px) */
+@media (max-width: 768px) {
+  .authority {
+    padding: 40px 15px;
+  }
+
+  /* Faz os 4 cards pequenos ficarem em 2 colunas, 
+     mas diminui o texto para não cortar */
+  .stats-grid {
+    gap: 15px;
+  }
+
+  .stat-card {
+    padding: 20px 15px;
+  }
+
+  .stat-number {
+    font-size: 2rem; /* Diminui o número no celular */
+  }
+
+  .stat-label {
+    font-size: 0.9rem; /* Diminui a legenda */
+  }
+
+  .image-content h4 {
+    font-size: 1.8rem; /* Título menor para caber na tela */
+  }
+}
+
+/* CELULARES PEQUENOS (Telas até 480px) */
+@media (max-width: 480px) {
+  /* Se ainda estiver cortando, empilha os 4 cards um embaixo do outro */
+  .stats-grid {
+    grid-template-columns: 1fr; 
+  }
+
+  .image-stats {
+    flex-direction: column; /* Empilha os mini cards (98% e 0%) */
+  }
+
+  .stat-number {
+    font-size: 2.4rem; /* Volta a crescer um pouco já que agora tem largura total */
+  }
+}

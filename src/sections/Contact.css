@@ -1,0 +1,232 @@
+:root {
+  --primary-blue: #0B4F6C;
+  --water-green: #20B2AA;
+  --accent-blue: #1C8CBF;
+  --bg-gradient: linear-gradient(135deg, #f8fdff 0%, #ffffff 100%);
+}
+
+.contact {
+  padding: 100px 0;
+  background: var(--bg-gradient);
+  position: relative;
+}
+
+.contact-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Cabeçalho */
+.contact-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.contact-header h2 {
+  font-size: 2.8rem;
+  color: var(--primary-blue);
+  font-weight: 800;
+  margin-bottom: 15px;
+}
+
+.contact-header h2 span {
+  color: var(--water-green);
+}
+
+.contact-header p {
+  color: #666;
+  font-size: 1.1rem;
+}
+
+/* Grid Principal */
+.contact-main-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: stretch;
+}
+
+/* Cards de Informação */
+.contact-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.info-card {
+  display: flex;
+  gap: 20px;
+  padding: 25px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease;
+  border: 1px solid rgba(0,0,0,0.03);
+}
+
+.info-card:hover {
+  transform: translateX(10px);
+  border-color: var(--water-green);
+}
+
+.card-icon {
+  width: 50px;
+  height: 50px;
+  background: rgba(32, 178, 170, 0.1);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--water-green);
+}
+
+.card-content h3 {
+  font-size: 1.2rem;
+  color: var(--primary-blue);
+  margin-bottom: 5px;
+}
+
+.card-content p {
+  font-weight: 600;
+  color: #333;
+}
+
+.card-content span {
+  display: block;
+  font-size: 0.9rem;
+  color: #777;
+}
+
+.card-content small {
+  display: block;
+  margin-top: 10px;
+  color: var(--accent-blue);
+  font-weight: 500;
+}
+
+/* Mapa Visual Estilizado */
+.contact-map-visual {
+  background: linear-gradient(45deg, var(--primary-blue), var(--accent-blue));
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  position: relative;
+  min-height: 400px;
+}
+
+.map-glass-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 24px;
+  width: 100%;
+  padding: 30px;
+  text-align: center;
+  color: white;
+}
+
+.map-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 30px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background: #25D366;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #25D366;
+}
+
+.floating-pin {
+  margin-bottom: 20px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+.btn-maps {
+  background: white;
+  color: var(--primary-blue);
+  border: none;
+  padding: 15px 30px;
+  border-radius: 50px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 20px;
+}
+
+.btn-maps:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* CTA Final */
+.contact-footer-cta {
+  margin-top: 50px;
+}
+
+.cta-box {
+  background: var(--primary-blue);
+  padding: 30px 50px;
+  border-radius: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+}
+
+/* Localize a classe .whatsapp-button e substitua por esta */
+.whatsapp-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #25d366;
+  color: white;
+  padding: 16px 32px; /* Aumentei um pouco o preenchimento para ficar mais robusto */
+  border-radius: 50px; /* ISSO AQUI ARREDONDA TOTALMENTE */
+  font-weight: 700;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  gap: 12px; /* Espaço entre o ícone e o texto */
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3); /* Um brilho sutil para destacar */
+}
+
+.whatsapp-button:hover {
+  background-color: #128c7e;
+  transform: scale(1.05); /* Aumenta levemente no hover */
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+}
+
+/* Garante que o ícone oficial (SVG) não quebre a linha */
+.whatsapp-button svg {
+  flex-shrink: 0;
+}
+
+/* Responsividade */
+@media (max-width: 992px) {
+  .contact-main-grid { grid-template-columns: 1fr; }
+  .cta-box { flex-direction: column; text-align: center; gap: 25px; }
+  .contact-header h2 { font-size: 2.2rem; }
+}
+
+@media (max-width: 576px) {
+  .info-card { flex-direction: column; text-align: center; align-items: center; }
+  .contact-map-visual { padding: 20px; min-height: 300px; }
+}
