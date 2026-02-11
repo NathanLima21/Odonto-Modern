@@ -76,7 +76,7 @@ export default function Footer() {
 
           {/* Bottom */}
           <div className="footer-bottom">
-            <p>© {currentYear} OdontoModern. Todos os direitos reservados.</p>
+            <p>© {currentYear} LP CONVERT. Todos os direitos reservados.</p>
           </div>
         </div>
       </div>
